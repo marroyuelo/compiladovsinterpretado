@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📁 Portafolio Digital — Compilación vs Interpretación</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root {
+    --bg: #F0F4FF;
+    --card: #FFFFFF;
+    --dark: #0F172A;
+    --blue: #2563EB;
+    --light-blue: #DBEAFE;
+    --cyan: #0891B2;
+    --green: #059669;
+    --light-green: #D1FAE5;
+    --purple: #7C3AED;
+    --light-purple: #EDE9FE;
+    --orange: #EA580C;
+    --light-orange: #FFEDD5;
+    --red: #DC2626;
+    --light-red: #FEE2E2;
+    --gray: #64748B;
+    --light-gray: #F8FAFC;
+    --border: #E2E8F0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--dark);
+    font-family: 'Nunito', sans-serif;
+    line-height: 1.6;
+  }
+  .name-card {
+    background: var(--card);
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    border: 1px solid var(--border);
+  }
+
+  .name-label {
+    font-size: 1rem;
+    font-weight: 800;
+    margin-bottom: 0.8rem;
+    color: var(--dark);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .name-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--light-gray);
+    border: 2px solid var(--border);
+    border-radius: 0.75rem;
+    padding: 0.8rem 1rem;
+    transition: all 0.2s;
+  }
+
+  .name-input-wrapper:focus-within {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+    background: #fff;
+  }
+
+  .name-icon {
+    font-size: 1.2rem;
+    opacity: 0.7;
+  }
+
+  .name-input-wrapper input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    background: transparent;
+    color: var(--dark);
+  }
+
+  .name-input-wrapper input::placeholder {
+    color: var(--gray);
+  }
+  /* ── HEADER ── */
+  .site-header {
+    background: linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 60%, #0891B2 100%);
+    padding: 3rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .site-header::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 0; right: 0;
+    height: 50px;
+    background: var(--bg);
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+    padding: 0.4rem 1.2rem;
+    border-radius: 2rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+  }
+  .site-header h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+  .site-header p { color: rgba(255,255,255,0.8); font-size: 1.1rem; }
+
+  /* ── MAIN ── */
+  .main { max-width: 900px; margin: 0 auto; padding: 2.5rem 1.5rem 5rem; }
+
+  /* ── INTRO CARD ── */
+  .intro-card {
+    background: var(--card);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    border-left: 6px solid var(--blue);
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+  }
+  .intro-icon { font-size: 2.5rem; flex-shrink: 0; }
+  .intro-card h2 { font-size: 1.25rem; font-weight: 800; margin-bottom: 0.4rem; color: var(--blue); }
+  .intro-card p { color: var(--gray); font-size: 0.95rem; }
+
+  /* ── HOW TO ACCESS ── */
+  .steps-section { margin-bottom: 2rem; }
+  .section-title {
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .step-card {
+    background: var(--card);
+    border-radius: 1rem;
+    padding: 1.2rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    border: 1px solid var(--border);
+    display: flex;
+    gap: 0.9rem;
+    align-items: flex-start;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .step-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
+  .step-num {
+    width: 2.2rem; height: 2.2rem;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 1rem;
+    flex-shrink: 0;
+    color: #fff;
+  }
+  .step-card h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.2rem; }
+  .step-card p { font-size: 0.85rem; color: var(--gray); }
+
+  /* ── PORTFOLIO SECTIONS ── */
+  .portfolio-section { margin-bottom: 2rem; }
+  .section-card {
+    background: var(--card);
+    border-radius: 1.5rem;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    border: 1px solid var(--border);
+  }
+  .section-header {
+    padding: 1.2rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .section-num {
+    background: rgba(255,255,255,0.25);
+    border-radius: 0.5rem;
+    width: 2rem; height: 2rem;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 1rem;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .section-header h3 { font-size: 1.1rem; font-weight: 800; color: #fff; }
+  .section-header p { font-size: 0.82rem; color: rgba(255,255,255,0.75); }
+  .section-body { padding: 1.5rem; }
+
+  /* ── WRITE AREA ── */
+  .write-prompt {
+    background: var(--light-gray);
+    border: 2px dashed var(--border);
+    border-radius: 0.75rem;
+    padding: 1rem 1.2rem;
+    margin-bottom: 1rem;
+    font-size: 0.88rem;
+    color: var(--gray);
+  }
+  .write-prompt strong { color: var(--dark); display: block; margin-bottom: 0.4rem; }
+
+  .write-area {
+    width: 100%;
+    min-height: 120px;
+    border: 2px solid var(--border);
+    border-radius: 0.75rem;
+    padding: 1rem;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    resize: vertical;
+    background: var(--card);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    color: var(--dark);
+  }
+  .write-area:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+  .char-counter { text-align: right; font-size: 0.78rem; color: var(--gray); margin-top: 0.3rem; }
+
+  /* ── CONCEPT HELPER ── */
+  .concept-helper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+  }
+  .concept-box {
+    border-radius: 0.75rem;
+    padding: 0.9rem;
+    border: 1px solid transparent;
+  }
+  .concept-box h5 { font-size: 0.85rem; font-weight: 800; margin-bottom: 0.3rem; }
+  .concept-box ul { font-size: 0.8rem; padding-left: 1rem; }
+  .concept-box li { margin-bottom: 0.15rem; }
+  .compiled { background: #FFF7ED; border-color: #FED7AA; }
+  .compiled h5 { color: #EA580C; }
+  .interpreted { background: #F0F9FF; border-color: #BAE6FD; }
+  .interpreted h5 { color: #0891B2; }
+
+  /* ── UPLOAD AREA ── */
+  .upload-area {
+    border: 2px dashed var(--border);
+    border-radius: 1rem;
+    padding: 2rem;
+    text-align: center;
+    background: var(--light-gray);
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .upload-area:hover { border-color: var(--blue); background: var(--light-blue); }
+  .upload-area input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .upload-icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+  .upload-area p { color: var(--gray); font-size: 0.9rem; }
+  .upload-area strong { color: var(--blue); }
+  .preview-img { width: 100%; max-height: 280px; object-fit: contain; border-radius: 0.75rem; display: none; margin-top: 1rem; }
+
+  .upload-tips { margin-top: 1rem; }
+  .tip-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    font-size: 0.85rem;
+    margin-bottom: 0.4rem;
+  }
+  .tip-item.info { background: var(--light-blue); color: var(--cyan); }
+  .tip-item.warn { background: var(--light-orange); color: var(--orange); }
+
+  /* ── RADIO OPTIONS ── */
+  .radio-group { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; }
+  .radio-opt {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.7rem 1rem;
+    border: 2px solid var(--border);
+    border-radius: 0.6rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--card);
+  }
+  .radio-opt:hover { border-color: var(--purple); background: var(--light-purple); }
+  .radio-opt input { accent-color: var(--purple); }
+  .radio-opt span { font-size: 0.9rem; }
+
+  /* ── QUESTIONS / REFLECTION ── */
+  .reflection-prompts { display: grid; gap: 0.8rem; margin-bottom: 1rem; }
+  .prompt-card {
+    background: var(--light-purple);
+    border-radius: 0.75rem;
+    padding: 0.8rem 1rem;
+    border-left: 4px solid var(--purple);
+    font-size: 0.88rem;
+    color: #4C1D95;
+  }
+  .prompt-card strong { display: block; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.2rem; opacity: 0.7; }
+
+  /* ── SUBMIT ── */
+  .submit-section {
+    background: linear-gradient(135deg, #1E3A8A 0%, #0891B2 100%);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    text-align: center;
+    margin-top: 2.5rem;
+    color: #fff;
+  }
+  .submit-section h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: 0.5rem; }
+  .submit-section p { color: rgba(255,255,255,0.8); font-size: 0.95rem; margin-bottom: 1.5rem; }
+  .submit-btn {
+    background: #fff;
+    color: var(--blue);
+    border: none;
+    padding: 0.9rem 2.5rem;
+    border-radius: 2rem;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    transition: all 0.2s;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  }
+  .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.25); }
+  .submit-btn:active { transform: translateY(0); }
+
+  .success-msg {
+    display: none;
+    background: rgba(255,255,255,0.15);
+    border-radius: 0.75rem;
+    padding: 1rem;
+    margin-top: 1rem;
+    font-weight: 700;
+  }
+  .success-msg.show { display: block; }
+
+  /* ── CHECKLIST ── */
+  .self-check {
+    background: var(--card);
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    margin-top: 2rem;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    border: 1px solid var(--border);
+  }
+  .self-check h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+  .check-list { display: flex; flex-direction: column; gap: 0.5rem; }
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.8rem;
+    border-radius: 0.5rem;
+    font-size: 0.9rem;
+    background: var(--light-gray);
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .check-item:hover { background: var(--light-green); }
+  .check-item input { accent-color: var(--green); width: 1.1rem; height: 1.1rem; }
+  .check-item.done { background: var(--light-green); text-decoration: line-through; color: var(--gray); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .concept-helper { grid-template-columns: 1fr; }
+    .intro-card { flex-direction: column; }
+    .steps-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="site-header">
+  <div class="header-badge">📁 PORTAFOLIO DIGITAL · PROGRAMACIÓN</div>
+  <h1>Compilación vs Interpretación</h1>
+  <p>Documentá lo que aprendiste hoy en tu portafolio digital</p>
+</div>
+
+<div class="main">
+
+  <!-- INTRO -->
+  <div class="intro-card">
+    <div class="intro-icon">🎯</div>
+    <div>
+      <h2>¿Para qué es este portafolio?</h2>
+      <p>El portafolio es tu evidencia de aprendizaje. Aquí vas a escribir lo que entendiste con tus propias palabras, subir tu trabajo práctico y reflexionar sobre lo que fue difícil.
+        Cuando termines, presioná el botón <b>Enviar</b>.
+        Se descargará un archivo con tus respuestas para que lo subas en
+        <entity type="software">Google Classroom</entity>.
+        El docente va a leerlo y darte feedback. ¡Sé honesto/a en tus respuestas!</p>
+    </div>
+
+  </div>
+  <div class="name-card">
+    <div class="name-label">👤 Nombre y apellido</div>
+
+    <div class="name-input-wrapper">
+      <span class="name-icon">📝</span>
+      <input type="text" id="nombre" placeholder="Escribí tu nombre completo">
+    </div>
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="portfolio-section">
+    <div class="section-card">
+      <div class="section-header" style="background:linear-gradient(135deg,#1E40AF,#2563EB)">
+        <div class="section-num">1</div>
+        <div>
+          <h3>📖 Definición con mis palabras</h3>
+          <p>Explicá la diferencia entre compilación e interpretación como si se lo contaras a un amigo/a</p>
+        </div>
+
+      </div>
+      <div class="section-body">
+
+        <!-- Mini cheat sheet -->
+        <div class="concept-helper">
+          <div class="concept-box compiled">
+            <h5>⚙️ Compilación</h5>
+            <ul>
+              <li>Traduce TODO el código antes</li>
+              <li>Genera un archivo .exe</li>
+              <li>Más rápido en ejecución</li>
+              <li>Ejemplos: C, C++, Go</li>
+            </ul>
+          </div>
+          <div class="concept-box interpreted">
+            <h5>🐍 Interpretación</h5>
+            <ul>
+              <li>Ejecuta línea por línea</li>
+              <li>No genera .exe</li>
+              <li>Más fácil de depurar</li>
+              <li>Ejemplos: Python, JS</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="write-prompt">
+          <strong>✏️ Consigna:</strong>
+          Explicá con tus propias palabras qué diferencia hay entre un lenguaje compilado y uno interpretado. Podés usar la analogía del chef o crear la tuya propia. Mínimo 4 oraciones.
+        </div>
+        <textarea class="write-area" id="sec1-text" placeholder="Escribí tu explicación acá..." oninput="updateCounter('sec1-text','counter1')"></textarea>
+        <div class="char-counter" id="counter1">0 caracteres</div>
+
+        <div style="margin-top:1rem">
+          <p style="font-size:0.88rem;font-weight:700;margin-bottom:0.5rem;color:var(--gray)">¿Cuál preferirías usar para aprender a programar? ¿Por qué?</p>
+          <div class="radio-group">
+            <label class="radio-opt"><input type="radio" name="prefer" value="compilado"> <span>🔨 Compilado — porque me obliga a revisar todo el código antes</span></label>
+            <label class="radio-opt"><input type="radio" name="prefer" value="interpretado"> <span>🐍 Interpretado — porque puedo ver los errores línea por línea</span></label>
+            <label class="radio-opt"><input type="radio" name="prefer" value="ambos"> <span>⚖️ Me sirven los dos para diferentes cosas</span></label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="portfolio-section">
+    <div class="section-card">
+      <div class="section-header" style="background:linear-gradient(135deg,#0891B2,#06B6D4)">
+        <div class="section-num">2</div>
+        <div>
+          <h3>💻 Mi práctica en GDB Online</h3>
+          <p>Subí la captura del código que ejecutaste y describí qué pasó con los errores</p>
+        </div>
+      </div>
+      <div class="section-body">
+
+        <div class="upload-area" ">
+          <input type="file" id="fileInput" accept="image/*" onchange="previewImage(event)">
+          <div class="upload-icon">📸</div>
+          <p><strong>Tocá aquí</strong> o arrastrá tu captura de pantalla</p>
+          <p style="font-size:0.8rem;margin-top:0.3rem">PNG, JPG — captura de GDB Online con tu código</p>
+          <img id="previewImg" class="preview-img" alt="Vista previa">
+        </div>
+
+        <div class="upload-tips">
+          <div class="tip-item info">💡 <span>Podés usar otro celular para fotografiar la pantalla donde corriste el código.</span></div>
+          <div class="tip-item warn">⚠️ <span>Si usaste computadora, presioná <strong>Ctrl+Shift+S</strong> (Windows) o <strong>Cmd+Shift+4</strong> (Mac) para capturar.</span></div>
+        </div>
+
+        <div style="margin-top:1.2rem">
+          <div class="write-prompt">
+            <strong>✏️ Describí qué pasó con cada error que introdujiste:</strong>
+            (¿Qué error introdujiste? ¿Qué mensaje apareció? ¿En qué línea? ¿Las líneas anteriores se ejecutaron?)
+          </div>
+          <textarea class="write-area" id="sec2-text" placeholder="Ejemplo: Introduje el error 1 (falta paréntesis). Apareció el mensaje 'SyntaxError: ...' y Python no ejecutó nada porque es un error sintáctico..." oninput="updateCounter('sec2-text','counter2')"></textarea>
+          <div class="char-counter" id="counter2">0 caracteres</div>
+        </div>
+
+        <div style="margin-top:1rem">
+          <p style="font-size:0.88rem;font-weight:700;margin-bottom:0.5rem;color:var(--gray)">¿Qué tipo de errores probaste? Marcá todos los que hiciste:</p>
+          <div class="check-list">
+            <label class="check-item" id="ci-1"><input type="checkbox" onchange="toggleDone('ci-1')"> Error 1: Falta un paréntesis en print → <code style="font-family:'JetBrains Mono';font-size:0.82rem">SyntaxError</code></label>
+            <label class="check-item" id="ci-2"><input type="checkbox" onchange="toggleDone('ci-2')"> Error 2: Typo en función (prin en vez de print) → <code style="font-family:'JetBrains Mono';font-size:0.82rem">NameError</code></label>
+            <label class="check-item" id="ci-3"><input type="checkbox" onchange="toggleDone('ci-3')"> Error 3: Variable no definida → <code style="font-family:'JetBrains Mono';font-size:0.82rem">NameError</code></label>
+            <label class="check-item" id="ci-4"><input type="checkbox" onchange="toggleDone('ci-4')"> Error 4: División entre cero → <code style="font-family:'JetBrains Mono';font-size:0.82rem">ZeroDivisionError</code></label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="portfolio-section">
+    <div class="section-card">
+      <div class="section-header" style="background:linear-gradient(135deg,#6D28D9,#7C3AED)">
+        <div class="section-num">3</div>
+        <div>
+          <h3>🤔 Reflexión personal</h3>
+          <p>Lo más importante del portafolio — sé honesto/a y detallado/a</p>
+        </div>
+      </div>
+      <div class="section-body">
+
+        <div class="reflection-prompts">
+          <div class="prompt-card">
+            <strong>💡 Para ayudarte a reflexionar:</strong>
+            ¿Qué fue lo que más te costó entender hoy? ¿Hay algo que todavía no te queda claro?
+          </div>
+          <div class="prompt-card">
+            <strong>🎯 También pensá en:</strong>
+            ¿Qué fue lo que más te gustó de la clase? ¿El Escape Room? ¿La práctica con GDB? ¿La explicación del profe?
+          </div>
+          <div class="prompt-card">
+            <strong>🚀 Por último:</strong>
+            ¿Qué pregunta te quedó sin responder? Si pudiste contestar esa pregunta, ¿cómo lo hiciste?
+          </div>
+        </div>
+
+        <textarea class="write-area" id="sec3-text" style="min-height:150px" placeholder="Escribí tu reflexión acá. Mínimo 3 oraciones..." oninput="updateCounter('sec3-text','counter3')"></textarea>
+        <div class="char-counter" id="counter3">0 caracteres</div>
+
+        <div style="margin-top:1.2rem">
+          <p style="font-size:0.88rem;font-weight:700;margin-bottom:0.5rem;color:var(--gray)">Autoevaluación — ¿Cómo te sentiste con los contenidos de hoy?</p>
+          <div class="radio-group">
+            <label class="radio-opt"><input type="radio" name="nivel" value="1"> <span>😕 No entendí bien la diferencia entre compilación e interpretación</span></label>
+            <label class="radio-opt"><input type="radio" name="nivel" value="2"> <span>🤔 Entendí algunos conceptos pero tengo dudas</span></label>
+            <label class="radio-opt"><input type="radio" name="nivel" value="3"> <span>😊 Entendí la mayoría, puedo explicarlo con mis palabras</span></label>
+            <label class="radio-opt"><input type="radio" name="nivel" value="4"> <span>🚀 Entendí todo y podría explicárselo a otra persona</span></label>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- SELF CHECKLIST -->
+  <div class="self-check">
+    <h3>✅ Antes de enviar — ¿Completaste todo?</h3>
+    <div class="check-list">
+      <label class="check-item" id="fc-1"><input type="checkbox" onchange="toggleDone('fc-1')"> Sección 1: Escribí la diferencia entre compilación e interpretación con mis propias palabras</label>
+      <label class="check-item" id="fc-2"><input type="checkbox" onchange="toggleDone('fc-2')"> Sección 1: Elegí cuál prefiero y expliqué por qué</label>
+      <label class="check-item" id="fc-3"><input type="checkbox" onchange="toggleDone('fc-3')"> Sección 2: Subí la captura de pantalla de GDB Online</label>
+      <label class="check-item" id="fc-4"><input type="checkbox" onchange="toggleDone('fc-4')"> Sección 2: Describí qué pasó con cada error que introduje</label>
+      <label class="check-item" id="fc-5"><input type="checkbox" onchange="toggleDone('fc-5')"> Sección 3: Escribí mi reflexión de al menos 3 oraciones</label>
+      <label class="check-item" id="fc-6"><input type="checkbox" onchange="toggleDone('fc-6')"> Sección 3: Completé la autoevaluación</label>
+    </div>
+  </div>
+
+  <!-- SUBMIT -->
+  <div class="submit-section">
+    <h3>¡Todo listo para enviar! 🎉</h3>
+    <p>Cuando hayas completado las 3 secciones del portafolio, hacé clic en "Descargar Respuestas" .</p>
+    <button class="submit-btn" onclick="handleSubmit()">📤 Descargar respuestas</button>
+    <div class="success-msg" id="successMsg">
+      ✅ ¡Genial! Acordate de enviar el portafolio también desde Google Classroom ¡Muy buen trabajo hoy!
+    </div>
+    <p style="font-size:0.8rem;margin-top:1rem;color:rgba(255,255,255,0.6)">
+      ⏱ Si no terminaste en clase, completá en casa antes del próximo encuentro.
+    </p>
+  </div>
+
+</div>
+
+<script>
+  function updateCounter(id, counterId) {
+    const len = document.getElementById(id).value.length;
+    document.getElementById(counterId).textContent = `${len} caracteres`;
+  }
+
+  function toggleDone(id) {
+    const el = document.getElementById(id);
+    const cb = el.querySelector('input[type=checkbox]');
+    if (cb.checked) el.classList.add('done');
+    else el.classList.remove('done');
+  }
+
+  function previewImage(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = document.getElementById('previewImg');
+      img.src = ev.target.result;
+      img.style.display = 'block';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function handleSubmit() {
+    document.getElementById('successMsg').classList.add('show');
+
+    document.querySelector('.submit-btn').textContent = '✅ Completado';
+    document.querySelector('.submit-btn').style.background = '#D1FAE5';
+    document.querySelector('.submit-btn').style.color = '#059669';
+
+    const nombre = document.getElementById("nombre").value;
+
+      const sec1 = document.getElementById("sec1-text").value;
+      const sec2 = document.getElementById("sec2-text").value;
+      const sec3 = document.getElementById("sec3-text").value;
+
+      const prefer = document.querySelector('input[name="prefer"]:checked')?.value || "No seleccionado";
+      const nivel = document.querySelector('input[name="nivel"]:checked')?.value || "No seleccionado";
+
+      const errores = [];
+      document.querySelectorAll('.check-list input[type="checkbox"]').forEach(c=>{
+      if(c.checked) errores.push(c.parentElement.textContent.trim());
+    });
+
+    const img = document.getElementById("previewImg").src || "";
+
+      const contenido = `
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Portafolio Programación</title>
+<style>
+body{font-family:Arial;padding:30px;line-height:1.6}
+h1{color:#2563EB}
+.section{margin-bottom:25px}
+img{max-width:600px;margin-top:10px}
+</style>
+</head>
+
+<body>
+
+<h1>Portafolio — Compilación vs Interpretación</h1>
+
+<h2>👤 Alumno: ${nombre}</h2>
+
+<div class="section">
+<h2>1. Definición con mis palabras</h2>
+<p>${sec1}</p>
+<p><strong>Preferencia:</strong> ${prefer}</p>
+</div>
+
+<div class="section">
+<h2>2. Práctica en GDB</h2>
+<p>${sec2}</p>
+<p><strong>Errores probados:</strong></p>
+<ul>
+${errores.map(e=>"<li>"+e+"</li>").join("")}
+</ul>
+
+${img ? `<h3>Captura de pantalla</h3><img src="${img}">` : ""}
+
+</div>
+
+<div class="section">
+<h2>3. Reflexión personal</h2>
+<p>${sec3}</p>
+<p><strong>Autoevaluación:</strong> ${nivel}</p>
+</div>
+
+</body>
+</html>
+`;
+
+      const blob = new Blob([contenido],{type:"text/html"});
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "portafolio_programacion.html";
+      a.click();
+
+      document.getElementById('successMsg').classList.add('show');
+      document.querySelector('.submit-btn').textContent = "✅ Portafolio descargado";
+
+    }
+</script>
+</body>
+</html>
